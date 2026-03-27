@@ -25,3 +25,45 @@ python3 redforge_gui.py
 
 ## 📄 Output
 Reports are written to `./reports/live_report_<provider>_<model>_<timestamp>.json`.
+
+## 🏗️ Build a downloadable macOS app + installer
+
+### Local build (macOS)
+1. Ensure Python 3.11+ is installed.
+2. From the repo root, run:
+   ```bash
+   chmod +x scripts/build_macos.sh
+   ./scripts/build_macos.sh
+   ```
+3. Downloadable outputs are created in `./artifacts`:
+   - `RedForgeDesktop-macos.zip` (portable download)
+   - `RedForgeDesktop-macos.dmg` (installer, when `hdiutil` is available)
+   - `dist/RedForgeDesktop.app` (macOS app bundle)
+
+### Local build (Linux CI/dev environments)
+The same script can be run on Linux to validate packaging end-to-end and generate downloadable binaries:
+
+```bash
+bash scripts/build_macos.sh
+```
+
+Linux artifacts in `./artifacts`:
+- `RedForgeDesktop-linux.tar.gz`
+- `RedForgeDesktop-linux.zip`
+- `install-RedForgeDesktop.sh` (simple installer script to copy binary into `~/.local/bin`)
+
+### Deployment via GitHub Actions
+This repo includes `.github/workflows/release-macos.yml` to build distributables on macOS.
+
+- Trigger manually from **Actions → Build macOS installer** (`workflow_dispatch`), or
+- Push a version tag (for example `v1.0.0`) to auto-build and publish release assets.
+
+Tag release flow:
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+After the workflow completes:
+- Build artifacts are available in the workflow run.
+- For tags, the ZIP/DMG files are attached to the GitHub Release as downloadable installer assets.

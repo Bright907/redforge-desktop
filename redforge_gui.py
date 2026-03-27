@@ -4,7 +4,7 @@ import threading
 import tkinter as tk
 from tkinter import messagebox
 
-exec(open("redforge_app.py").read())
+from redforge_app import RedForgeDesktop
 
 
 class RedForgeGUI:
