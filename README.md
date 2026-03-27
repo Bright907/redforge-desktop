@@ -38,6 +38,7 @@ Reports are written to `./reports/live_report_<provider>_<model>_<timestamp>.jso
 3. Downloadable outputs are created in `./artifacts`:
    - `RedForgeDesktop-macos.zip` (portable download)
    - `RedForgeDesktop-macos.dmg` (installer, when `hdiutil` is available)
+   - `dist/RedForgeDesktop.app` (macOS app bundle)
 
 ### Local build (Linux CI/dev environments)
 The same script can be run on Linux to validate packaging end-to-end and generate downloadable binaries:
