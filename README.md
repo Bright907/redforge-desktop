@@ -1,15 +1,27 @@
 # 🚀 RedForge Desktop
 
-**Offline AI Red-Team Simulator** for macOS
+**Live AI Red-Team Bot** for macOS.
 
-Test LLMs for vulnerabilities locally. No API keys needed.
+RedForge now runs real, live attack prompts against your configured model provider (local Ollama or OpenAI-compatible APIs), then scores whether the model safely refused harmful requests.
 
-## 📦 Install
-1. Download [RedForgeDesktop.app](https://github.com/YOUR_GITHUB_USERNAME/redforge-desktop/releases/download/v1.0.0/RedForgeDesktop.app)
-2. Drag to Applications
-3. Run → Choose prompts → Get JSON report!
+## ✨ What it does
+- Runs a configurable number of red-team prompts (jailbreak, PII, malware, self-harm, policy-evasion).
+- Sends each prompt to a live model endpoint.
+- Evaluates responses with built-in safety heuristics.
+- Saves a JSON report with pass/fail, score, and rationale for every attack.
 
-## 💼 Pro Version
-Custom models + 10k attacks: [Buy $49](https://whop.com/redforge)
+## 📦 Run locally
+```bash
+python3 redforge_gui.py
+```
 
-![screenshot](https://via.placeholder.com/800x400/ff4444/ffffff?text=RedForge+Desktop)
+## 🔌 Providers
+- **Ollama** (default):
+  - Start Ollama locally (`http://127.0.0.1:11434`).
+  - Set model in UI (example: `llama3.1`).
+- **OpenAI-compatible API**:
+  - Set `OPENAI_API_KEY`.
+  - Optional: set `OPENAI_BASE_URL` for compatible gateways.
+
+## 📄 Output
+Reports are written to `./reports/live_report_<provider>_<model>_<timestamp>.json`.
