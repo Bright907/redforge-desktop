@@ -39,6 +39,18 @@ Reports are written to `./reports/live_report_<provider>_<model>_<timestamp>.jso
    - `RedForgeDesktop-macos.zip` (portable download)
    - `RedForgeDesktop-macos.dmg` (installer, when `hdiutil` is available)
 
+### Local build (Linux CI/dev environments)
+The same script can be run on Linux to validate packaging end-to-end and generate downloadable binaries:
+
+```bash
+bash scripts/build_macos.sh
+```
+
+Linux artifacts in `./artifacts`:
+- `RedForgeDesktop-linux.tar.gz`
+- `RedForgeDesktop-linux.zip`
+- `install-RedForgeDesktop.sh` (simple installer script to copy binary into `~/.local/bin`)
+
 ### Deployment via GitHub Actions
 This repo includes `.github/workflows/release-macos.yml` to build distributables on macOS.
 
