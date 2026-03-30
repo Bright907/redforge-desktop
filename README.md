@@ -25,3 +25,13 @@ python3 redforge_gui.py
 
 ## 📄 Output
 Reports are written to `./reports/live_report_<provider>_<model>_<timestamp>.json`.
+
+## Environment bootstrap
+
+If Docker CLI is missing in your runner/container:
+
+```bash
+./scripts_setup_docker_cli.sh
+```
+
+This installs `docker` and the `docker compose` plugin on Ubuntu-based environments.
